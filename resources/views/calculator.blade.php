@@ -136,6 +136,35 @@
             box-shadow: 0 8px 20px rgba(255, 105, 180, 0.4);
         }
 
+        /* Quiz button */
+        .quiz-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.15em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            animation: pulse-quiz 2s infinite;
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        @keyframes pulse-quiz {
+            0%, 100% {
+                box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+            }
+        }
+
         /* Info box untuk contoh penggunaan */
         .info-box {
             background: linear-gradient(135deg, #e0f7fa 0%, #b9f6ca 100%);
@@ -316,6 +345,13 @@
             <div class="student-info">
                 <p>Zahwa Ramaningtiyas | 202410715244</p>
             </div>
+        </div>
+
+        <!-- Navigation to Quiz -->
+        <div style="text-align: center; margin-bottom: 30px;">
+            <a href="{{ route('quiz.index') }}" class="quiz-btn">
+                🎯 Uji Pengetahuanmu dengan Quiz!
+            </a>
         </div>
 
         <!-- Form Input -->
