@@ -260,12 +260,12 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>🎯 Quiz Metode Numerik</h1>
+            <h1>Quiz Metode Numerik</h1>
             <p>Uji pengetahuanmu tentang Euler dan Runge-Kutta!</p>
         </div>
 
         <div class="nav-buttons">
-            <a href="{{ route('home') }}" class="btn btn-secondary">← Kembali ke Kalkulator</a>
+            <a href="{{ route('home') }}" class="btn btn-secondary">Kembali ke Kalkulator</a>
         </div>
 
         @if($quizzes->count() > 0)
@@ -280,23 +280,23 @@
 
                         <div class="quiz-meta">
                             <span class="meta-badge badge-questions">
-                                📝 {{ $quiz->questions_count }} Soal
+                                {{ $quiz->questions_count }} Soal
                             </span>
 
                             @if($quiz->time_limit)
                                 <span class="meta-badge badge-time">
-                                    ⏱️ {{ floor($quiz->time_limit / 60) }} Menit
+                                    {{ floor($quiz->time_limit / 60) }} Menit
                                 </span>
                             @endif
 
                             <span class="meta-badge badge-pass">
-                                ✅ Passing: {{ $quiz->passing_score }}%
+                                Passing: {{ $quiz->passing_score }}%
                             </span>
                         </div>
 
                         <div class="quiz-actions">
                             <a href="{{ route('quiz.show', $quiz) }}" class="btn-take-quiz">
-                                Mulai Quiz →
+                                Mulai Quiz
                             </a>
                         </div>
                     </div>

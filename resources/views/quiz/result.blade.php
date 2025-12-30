@@ -331,12 +331,7 @@
 <body>
     <div class="container">
         <div class="result-header">
-            <div class="result-status">
-                @if($attempt->isPassed())
-                    🎉
-                @else
-                    💪
-                @endif
+            <div class="result-status" style="display: none;">
             </div>
             <h1 class="result-title">
                 @if($attempt->isPassed())
@@ -356,9 +351,9 @@
 
             <h2 style="font-size: 1.5em; color: #333; margin-bottom: 10px;">
                 @if($attempt->isPassed())
-                    ✅ Kamu Lulus!
+                    Kamu Lulus!
                 @else
-                    📚 Terus Belajar!
+                    Terus Belajar!
                 @endif
             </h2>
             <p style="color: #666; font-size: 1.1em;">
@@ -393,7 +388,7 @@
         </div>
 
         <div class="review-card">
-            <h2 class="review-title">📝 Review Jawaban</h2>
+            <h2 class="review-title">Review Jawaban</h2>
 
             @foreach($attempt->quiz->questions as $index => $question)
                 @php
@@ -404,7 +399,7 @@
 
                 <div class="question-review">
                     <div class="question-header">
-                        <span class="question-status">{{ $isCorrect ? '✅' : '❌' }}</span>
+                        <span class="question-status" style="color: {{ $isCorrect ? '#28a745' : '#dc3545' }}; font-weight: bold;">{{ $isCorrect ? '[BENAR]' : '[SALAH]' }}</span>
                         <div class="question-text">
                             {{ $index + 1 }}. {{ $question->question_text }}
                         </div>
@@ -428,7 +423,7 @@
                             {{ $answer->answer_text }}
 
                             @if($isCorrectAnswer)
-                                <span class="answer-badge badge-correct">✓ Jawaban Benar</span>
+                                <span class="answer-badge badge-correct">Jawaban Benar</span>
                             @endif
 
                             @if($isUserAnswer)
@@ -442,13 +437,13 @@
 
         <div class="actions">
             <a href="{{ route('quiz.show', $attempt->quiz) }}" class="btn btn-primary">
-                🔄 Coba Lagi
+                Coba Lagi
             </a>
             <a href="{{ route('quiz.index') }}" class="btn btn-secondary">
-                📚 Quiz Lainnya
+                Quiz Lainnya
             </a>
             <a href="{{ route('home') }}" class="btn btn-secondary">
-                🏠 Kembali ke Home
+                Kembali ke Home
             </a>
         </div>
     </div>

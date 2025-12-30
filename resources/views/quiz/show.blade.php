@@ -278,7 +278,7 @@
         </div>
 
         <div class="nav-buttons">
-            <a href="{{ route('quiz.index') }}" class="btn btn-secondary">← Kembali ke Daftar Quiz</a>
+            <a href="{{ route('quiz.index') }}" class="btn btn-secondary">Kembali ke Daftar Quiz</a>
         </div>
 
         <div class="card">
@@ -322,7 +322,7 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary">
-                        🚀 Mulai Quiz Sekarang!
+                        Mulai Quiz Sekarang!
                     </button>
                 </form>
             </div>
@@ -330,17 +330,13 @@
 
         @if($topScores->count() > 0)
             <div class="card leaderboard">
-                <h2 class="leaderboard-title">🏆 Leaderboard</h2>
+                <h2 class="leaderboard-title">Leaderboard</h2>
                 <table class="leaderboard-table">
                     <tbody>
                         @foreach($topScores as $index => $attempt)
                             <tr class="leaderboard-row {{ $index === 0 ? 'top-1' : ($index === 1 ? 'top-2' : ($index === 2 ? 'top-3' : '')) }}">
                                 <td>
-                                    @if($index === 0) 🥇
-                                    @elseif($index === 1) 🥈
-                                    @elseif($index === 2) 🥉
-                                    @else #{{ $index + 1 }}
-                                    @endif
+                                    #{{ $index + 1 }}
                                 </td>
                                 <td>{{ $attempt->participant_name }}</td>
                                 <td>
@@ -354,7 +350,7 @@
         @else
             <div class="card">
                 <div class="empty-leaderboard">
-                    Belum ada yang mengikuti quiz ini. Jadilah yang pertama! 🎯
+                    Belum ada yang mengikuti quiz ini. Jadilah yang pertama!
                 </div>
             </div>
         @endif

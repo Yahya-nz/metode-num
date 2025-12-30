@@ -330,7 +330,7 @@
             </div>
             @if($quiz->time_limit)
                 <div class="timer" id="timer">
-                    ⏱️ <span id="timeDisplay">{{ floor($quiz->time_limit / 60) }}:00</span>
+                    <span id="timeDisplay">{{ floor($quiz->time_limit / 60) }}:00</span>
                 </div>
             @endif
         </div>
@@ -372,7 +372,7 @@
                             id="prevBtn_{{ $index }}"
                             {{ $index === 0 ? 'disabled' : '' }}
                         >
-                            ← Sebelumnya
+                            Sebelumnya
                         </button>
 
                         @if($index < count($quiz->questions) - 1)
@@ -381,7 +381,7 @@
                                 class="btn btn-primary"
                                 onclick="nextQuestion()"
                             >
-                                Selanjutnya →
+                                Selanjutnya
                             </button>
                         @else
                             <button
@@ -389,7 +389,7 @@
                                 class="btn btn-success"
                                 onclick="return confirmSubmit()"
                             >
-                                ✓ Selesai & Submit
+                                Selesai & Submit
                             </button>
                         @endif
                     </div>
